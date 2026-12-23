@@ -1,0 +1,242 @@
+@keyframes dtReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dt-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 68%, transparent);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.dt-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dt-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+
+
+.dt-brand-copy {
+  display: grid;
+  min-width: 0;
+}
+
+.dt-brand-name {
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dt-brand-legacy {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.dt-nav-desktop {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+}
+
+.dt-nav-link {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.dt-nav-link.is-active {
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-weight: 600;
+}
+
+.dt-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dt-theme-btn,
+.dt-sidebar-theme-btn,
+.dt-sidebar-clear-btn {
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dt-quote-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--secondary-fg);
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dt-hamburger-btn {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dt-hamburger-btn[aria-expanded="true"] {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+.dt-drawer-backdrop {
+  display: none;
+}
+
+.dt-main-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 14px;
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.dt-main-content {
+  min-width: 0;
+  animation: dtReveal 240ms ease;
+}
+
+.dt-sidebar-drawer {
+  position: sticky;
+  top: 66px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+}
+
+.dt-sidebar-group {
+  display: grid;
+  gap: 4px;
+}
+
+.dt-sidebar-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 6px;
+}
+
+.dt-sidebar-link {
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  color: var(--text);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.dt-sidebar-link.is-active {
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-weight: 600;
+}
+
+@media (max-width: 820px) {
+  .dt-header {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  }
+
+  .dt-header-inner {
+    padding: 6px 8px 6px 10px;
+    gap: 6px;
+  }
+
+  .dt-nav-desktop,
+  .dt-theme-btn,
+  .dt-brand-legacy {
+    display: none;
+  }
+
+  .dt-hamburger-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dt-drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    background: rgba(2, 6, 23, 0.38);
+    backdrop-filter: blur(4px);
+  }
+
+  .dt-main-wrap {
+    grid-template-columns: 1fr !important;
+    padding: 72px 12px 12px;
+  }
+
+  .dt-sidebar-drawer {
+    position: fixed;
+    top: 66px;
+    left: 10px;
+    right: 10px;
+    z-index: 35;
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+  }
+}
