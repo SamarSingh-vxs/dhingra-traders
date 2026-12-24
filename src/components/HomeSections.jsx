@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FAMILIES, STORE } from "../data/store";
+import { ScrollReveal } from "./ScrollReveal";
 import "./HomeSections.css";
 
 const ABOUT_PILLARS = [
@@ -33,6 +34,8 @@ const ORDER_STEPS = [
   },
 ];
 
+// Put your 4 image files in the public/ folder with these exact names,
+// OR paste full https://... image URLs inside the src quotes below.
 const STORE_GALLERY = [
   {
     src: "/store-facade.jpg",
@@ -92,6 +95,7 @@ const FAQ_ITEMS = [
 export function HomeSections({ whatsappHref, mapsUrl }) {
   const [openFaq, setOpenFaq] = useState(0);
   const [lightbox, setLightbox] = useState(null);
+  const [brokenGallery, setBrokenGallery] = useState({});
 
   const primaryPhone = STORE.phones?.[0] ?? "";
   const bulkHref =
@@ -121,8 +125,10 @@ export function HomeSections({ whatsappHref, mapsUrl }) {
   return (
     <div className='dt-sections'>
       {/* 1. ABOUT + STATS BAND */}
-      <section
+      <ScrollReveal
+        as='section'
         className='dt-band dt-band--surface'
+        direction='up'
         aria-labelledby='dt-about-title'>
         <div className='dt-about-grid'>
           <div className='dt-about-copy'>
@@ -157,6 +163,8 @@ export function HomeSections({ whatsappHref, mapsUrl }) {
             <img
               src={STORE.aboutImage || STORE.banner || "/color-fan.png"}
               alt={`${STORE.name} showroom consultation`}
+              loading='lazy'
+              decoding='async'
               onError={(e) => {
                 if (e.currentTarget.src.endsWith("/color-fan.png")) return;
                 e.currentTarget.src = "/color-fan.png";
@@ -178,11 +186,14 @@ export function HomeSections({ whatsappHref, mapsUrl }) {
             </div>
           ))}
         </div>
-      </section>
+      </ScrollReveal>
 
       {/* 2. HOW IT WORKS + BULK QUOTE CTA */}
-      <section
+      <ScrollReveal
+        as='section'
         className='dt-band dt-band--surface'
+        direction='up'
+        delay={60}
         aria-labelledby='dt-order-title'>
         <div className='dt-eyebrow'>— HOW IT WORKS</div>
         <h2 id='dt-order-title' className='dt-h2'>
@@ -224,11 +235,13 @@ export function HomeSections({ whatsappHref, mapsUrl }) {
             </a>
           </aside>
         </div>
-      </section>
+      </ScrollReveal>
 
       {/* 3. VISIT OUR STORE GALLERY */}
-      <section
+      <ScrollReveal
+        as='section'
         className='dt-band dt-band--surface'
+        direction='scale'
         aria-labelledby='dt-gallery-title'>
         <div className='dt-eyebrow'>— OUR STORE</div>
         <h2 id='dt-gallery-title' className='dt-h2'>
@@ -246,24 +259,35 @@ export function HomeSections({ whatsappHref, mapsUrl }) {
               type='button'
               className='dt-gallery-card'
               onClick={() => setLightbox(item)}>
-              <img
-                src={item.src}
-                alt={item.title}
-                onError={(e) => {
-                  if (e.currentTarget.src.endsWith("/color-fan.png")) return;
-                  e.currentTarget.src = "/color-fan.png";
-                }}
-              />
+              {brokenGallery[item.title] ?
+                <div className='dt-gallery-placeholder' aria-hidden='true'>
+                  <span>Photo coming soon</span>
+                </div>
+              : <img
+                  src={item.src}
+                  alt={item.title}
+                  loading='lazy'
+                  decoding='async'
+                  onError={() =>
+                    setBrokenGallery((prev) => ({
+                      ...prev,
+                      [item.title]: true,
+                    }))
+                  }
+                />
+              }
               <span className='dt-gallery-badge'>{item.tag}</span>
               <span className='dt-gallery-caption'>{item.title}</span>
             </button>
           ))}
         </div>
-      </section>
+      </ScrollReveal>
 
       {/* 4. FAQ ACCORDION */}
-      <section
+      <ScrollReveal
+        as='section'
         className='dt-band dt-band--surface'
+        direction='up'
         aria-labelledby='dt-faq-title'>
         <div className='dt-faq-grid'>
           <div className='dt-faq-left'>
@@ -320,11 +344,13 @@ export function HomeSections({ whatsappHref, mapsUrl }) {
             })}
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
       {/* 5. VISIT US TODAY + MAP */}
-      <section
+      <ScrollReveal
+        as='section'
         className='dt-band dt-band--surface'
+        direction='up'
         aria-labelledby='dt-visit-title'>
         <div className='dt-visit-grid'>
           <div className='dt-visit-info'>
@@ -415,7 +441,7 @@ export function HomeSections({ whatsappHref, mapsUrl }) {
             </div>
           </div>
         </div>
-      </section>
+      </ScrollReveal>
 
       {/* 6. FOOTER */}
       <footer className='dt-footer'>

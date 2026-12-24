@@ -7,10 +7,16 @@ export const STORE = {
   badge: "Proud BNI Member",
   logo: "/logo.webp",
   banner: "/dt-banner.jpeg",
+  aboutImage: "/dt-banner.jpeg",
+  area: "GTB Nagar",
+  city: "Delhi",
   address: "Shop No. 29, 30 & 31, Edward Line, GTB Nagar, Delhi-110009",
   hours: "Mon – Sat: 9:30 AM – 8:00 PM",
+  timing: "9:30 AM – 8:00 PM",
   phones: ["9811611346", "8586871655"],
   whatsapp: "919811611346",
+  brandsCount: "25+",
+  productsCount: "38+",
 };
 
 export const FAMILIES = [
@@ -80,7 +86,7 @@ export const SHOWCASE_CARDS = [
     id: "paints",
     title: "Paints",
     countLabel: "21 products",
-    image: "./public/paint.jpg",
+    image: "/paint.jpg",
     to: "/paints",
     items: [
       "Interior & Exterior Emulsions",
@@ -94,7 +100,7 @@ export const SHOWCASE_CARDS = [
     id: "adhesives",
     title: "Adhesives",
     countLabel: "8 products",
-    image: "./public/adhesive.jpg",
+    image: "/adhesive.jpg",
     to: "/hardware",
     items: [
       "Wood & PVA Adhesives",
@@ -126,7 +132,7 @@ export const BRAND_CAROUSEL = [
     mark: "AP",
     accent: "#0f233c",
     family: "Paints",
-    logo: "./public/brands/asian-paints.png",
+    logo: "/brands/asian-paints.png",
   },
   {
     name: "Dulux",
@@ -178,8 +184,21 @@ export const BRAND_CAROUSEL = [
     logo: "/brands/hindware.png",
   },
 ];
+
 export const TINTING_STEPS = [
-  { step: "1", title: "Pick a shade", text: "Browse shade cards in-store or share your room vibe." },
-  { step: "2", title: "Send shade & quantity", text: "Share the product family and room count on WhatsApp." },
-  { step: "3", title: "Mixed & ready", text: "Collect tinted batches from Edward Line, GTB Nagar." },
+  {
+    step: "1",
+    title: "Pick a shade",
+    text: "Browse shade cards in-store or share your room vibe.",
+  },
+  {
+    step: "2",
+    title: "Send shade & quantity",
+    text: "Share the product family and room count on WhatsApp.",
+  },
+  {
+    step: "3",
+    title: "Mixed & ready",
+    text: "Collect tinted batches from Edward Line, GTB Nagar.",
+  },
 ];
