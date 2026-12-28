@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import { BrandLogoCarousel } from "../components/BrandLogoCarousel";
+import HardwareCataloguesSection from "../components/HardwareCataloguesSection";
 import {
   BRAND_CAROUSEL,
   FAMILIES,
@@ -548,12 +549,12 @@ export function HomePage() {
           </div>
         </div>
         <img
-          src='/public/paint-fan.jpg'
+          src='/paint-fan.jpg'
           alt='Paint swatch fan deck'
           className='dt-card-hover '
           style={{
             width: "90%",
-            height : "70%",
+            height: "70%",
             borderRadius: 16,
             display: "block",
             border: "1px solid var(--border)",
@@ -645,21 +646,25 @@ export function FamilyPage({ familyId }) {
   };
 
   return (
-    <div style={{ display: "grid", gap: 14 }}>
-      <input
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder={`Search ${family.title}...`}
-        style={{
-          padding: "8px 12px",
-          borderRadius: 8,
-          border: "1px solid var(--border)",
-          background: "var(--surface)",
-          color: "var(--text)",
-          maxWidth: 320,
-        }}
-      />
-      <BrandCard family={filtered} selected={selected} onToggle={toggle} />
+    <div style={{ display: "grid", gap: 18 }}>
+      <div style={{ display: "grid", gap: 14 }}>
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={`Search ${family.title}...`}
+          style={{
+            padding: "8px 12px",
+            borderRadius: 8,
+            border: "1px solid var(--border)",
+            background: "var(--surface)",
+            color: "var(--text)",
+            maxWidth: 320,
+          }}
+        />
+        <BrandCard family={filtered} selected={selected} onToggle={toggle} />
+      </div>
+
+      {familyId === "hardware" && <HardwareCataloguesSection />}
     </div>
   );
 }
