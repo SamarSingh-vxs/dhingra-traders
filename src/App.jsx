@@ -5,7 +5,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Layout } from "./layouts/Layout";
 import { BrandsPage, ContactPage, FamilyPage, HomePage } from "./pages/Pages";
 import CatalogueDetail from "./pages/CatalogueDetail";
-
+import "./styles/hardware-flat.css";
 export default function App() {
   return (
     <BrowserRouter>

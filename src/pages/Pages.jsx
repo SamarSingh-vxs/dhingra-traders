@@ -645,30 +645,47 @@ export function FamilyPage({ familyId }) {
     ),
   };
 
+  const isHardware = familyId === "hardware";
+
   return (
-    <div style={{ display: "grid", gap: 18 }}>
-      <div style={{ display: "grid", gap: 14 }}>
+    <div
+      className={isHardware ? "dt-flat-page" : undefined}
+      style={isHardware ? undefined : { display: "grid", gap: 18 }}>
+      <div
+        className={isHardware ? "dt-flat-header dt-flat-enter" : undefined}
+        style={isHardware ? undefined : { display: "grid", gap: 14 }}>
+        {isHardware && (
+          <div>
+            <div className='dt-flat-meta'>Dhingra Traders · GTB Nagar</div>
+            <h1 className='dt-flat-title'>{family.title}</h1>
+          </div>
+        )}
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={`Search ${family.title}...`}
-          style={{
-            padding: "8px 12px",
-            borderRadius: 8,
-            border: "1px solid var(--border)",
-            background: "var(--surface)",
-            color: "var(--text)",
-            maxWidth: 320,
-          }}
+          placeholder={`Search ${family.title} & catalogues...`}
+          className={isHardware ? "dt-flat-input" : undefined}
+          style={
+            isHardware ? undefined : (
+              {
+                padding: "8px 12px",
+                borderRadius: 8,
+                border: "1px solid var(--border)",
+                background: "var(--surface)",
+                color: "var(--text)",
+                maxWidth: 320,
+              }
+            )
+          }
         />
-        <BrandCard family={filtered} selected={selected} onToggle={toggle} />
       </div>
 
-      {familyId === "hardware" && <HardwareCataloguesSection />}
+      <BrandCard family={filtered} selected={selected} onToggle={toggle} />
+
+      {isHardware && <HardwareCataloguesSection query={q} />}
     </div>
   );
 }
-
 export function BrandsPage() {
   const { selected, toggle, BrandCard } = useOutletContext();
   return (

@@ -1,134 +1,134 @@
 /** @format */
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CATALOGUES, assetOrFallback } from "../data/catalogues";
 
-export default function HardwareCataloguesSection() {
+export default function HardwareCataloguesSection({ query = "" }) {
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return CATALOGUES;
+    return CATALOGUES.filter((cat) =>
+      [cat.title, cat.category, cat.tagline]
+        .filter(Boolean)
+        .some((field) => field.toLowerCase().includes(q)),
+    );
+  }, [query]);
+
   const [selectedSlug, setSelectedSlug] = useState(CATALOGUES[0]?.slug ?? "");
   const active =
-    CATALOGUES.find((c) => c.slug === selectedSlug) ?? CATALOGUES[0];
+    filtered.find((c) => c.slug === selectedSlug) ?? filtered[0] ?? null;
 
-  if (!active) return null;
+  if (!filtered.length) {
+    return (
+      <section className='dt-flat-viewer dt-flat-enter' style={{ padding: 20 }}>
+        <p className='dt-flat-sub' style={{ margin: 0 }}>
+          No vendor catalogues match &ldquo;{query}&rdquo;.
+        </p>
+      </section>
+    );
+  }
 
   return (
-    <section className='dt-glass-wrap' style={{ display: "grid", gap: "20px" }}>
-      <div className='dt-glass-head'>
-        <h2 className='dt-glass-heading'>
-          Vendor <span>Catalogues</span>
-        </h2>
-        <p className='dt-glass-sub'>
-          Open a catalogue folder for its showcase carousel and cards, or
-          preview its PDF right here.
-        </p>
+    <section className='dt-flat-page' aria-label='Vendor Catalogues'>
+      <div className='dt-flat-header dt-flat-enter'>
+        <div>
+          <div className='dt-flat-meta'>Vendor Sheets &amp; Folders</div>
+          <h2 className='dt-flat-title'>Catalogue Directory</h2>
+          <p className='dt-flat-sub'>
+            Select a folder to preview its PDF inline, or open its full page for
+            the highlight carousel and SKU cards.
+          </p>
+        </div>
+        <div className='dt-flat-meta'>{filtered.length} Catalogues</div>
       </div>
 
-      {/* Folder cards -> /catalogues/:slug */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))",
-          gap: "14px",
-        }}>
-        {CATALOGUES.map((cat) => {
-          const isSelected = cat.slug === active.slug;
+      <div className='dt-flat-grid'>
+        {filtered.map((cat, idx) => {
+          const isActive = active && cat.slug === active.slug;
           return (
             <article
               key={cat.slug}
-              style={{
-                background: "var(--glass-panel-bg)",
-                border:
-                  isSelected ?
-                    "1px solid var(--accent-orange)"
-                  : "1px solid var(--glass-panel-border)",
-                borderRadius: "16px",
-                overflow: "hidden",
-                display: "grid",
-              }}>
-              <img
-                src={assetOrFallback(cat.coverImage)}
-                alt={cat.title}
-                style={{
-                  width: "100%",
-                  height: "130px",
-                  objectFit: "cover",
-                  display: "block",
-                }}
-              />
-              <div style={{ padding: "12px", display: "grid", gap: "8px" }}>
-                <strong>{cat.title}</strong>
-                <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                  <button
-                    type='button'
-                    onClick={() => setSelectedSlug(cat.slug)}
-                    className='dt-glass-btn'
-                    style={{
-                      width: "auto",
-                      height: "32px",
-                      padding: "0 12px",
-                      borderRadius: "999px",
-                      fontSize: "12px",
-                    }}>
-                    Preview PDF
-                  </button>
-                  <Link
-                    to={`/catalogues/${cat.slug}`}
-                    className='dt-glass-btn dt-glass-btn--next'
-                    style={{
-                      width: "auto",
-                      height: "32px",
-                      padding: "0 12px",
-                      borderRadius: "999px",
-                      fontSize: "12px",
-                      textDecoration: "none",
-                      display: "inline-flex",
-                      alignItems: "center",
-                    }}>
-                    Open Page →
-                  </Link>
-                </div>
+              className='dt-flat-card dt-flat-enter'
+              data-active={isActive ? "true" : "false"}
+              style={{ "--stagger": `${Math.min(idx * 55, 330)}ms` }}>
+              <div className='dt-flat-media'>
+                <img
+                  src={assetOrFallback(cat.coverImage)}
+                  alt={cat.title}
+                  loading='lazy'
+                />
+              </div>
+
+              <div className='dt-flat-body'>
+                <span className='dt-flat-meta'>
+                  {cat.category || "Hardware"} · {cat.items?.length ?? 0} Items
+                </span>
+                <h3 className='dt-flat-card-title'>{cat.title}</h3>
+                {cat.tagline && (
+                  <p
+                    className='dt-flat-sub'
+                    style={{ margin: 0, fontSize: 14 }}>
+                    {cat.tagline}
+                  </p>
+                )}
+              </div>
+
+              <div className='dt-flat-actions'>
+                <button
+                  type='button'
+                  className='dt-flat-btn'
+                  onClick={() => setSelectedSlug(cat.slug)}>
+                  {isActive ? "Previewing" : "Preview PDF"}
+                </button>
+                <Link
+                  to={`/catalogues/${cat.slug}`}
+                  className='dt-flat-btn dt-flat-btn--primary'>
+                  Open Page →
+                </Link>
               </div>
             </article>
           );
         })}
       </div>
 
-      {/* Inline PDF preview for the selected folder */}
-      {active.pdfUrl ?
-        <div style={{ display: "grid", gap: "10px" }}>
-          <iframe
-            key={active.slug}
-            src={`${active.pdfUrl}#view=FitH`}
-            title={`${active.title} PDF`}
-            style={{
-              width: "100%",
-              height: "min(65vh, 560px)",
-              borderRadius: "14px",
-              border: "1px solid var(--glass-panel-border)",
-              background: "#fff",
-            }}
-          />
-          <div className='dt-glass-nav'>
-            <a
-              href={active.pdfUrl}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='dt-glass-btn'
-              style={{
-                width: "auto",
-                padding: "0 16px",
-                borderRadius: "999px",
-                textDecoration: "none",
-                fontSize: "13px",
-              }}>
-              Open Full PDF in New Tab
-            </a>
+      {active && (
+        <div
+          className='dt-flat-viewer dt-flat-enter'
+          style={{ "--stagger": "120ms" }}>
+          <div className='dt-flat-viewer-bar'>
+            <div>
+              <div className='dt-flat-meta'>Active PDF Preview</div>
+              <strong>{active.title}</strong>
+            </div>
+            {active.pdfUrl && (
+              <a
+                href={active.pdfUrl}
+                target='_blank'
+                rel='noreferrer'
+                className='dt-flat-btn'
+                style={{
+                  border: "1px solid var(--flat-line)",
+                  padding: "8px 14px",
+                }}>
+                Open Full PDF ↗
+              </a>
+            )}
           </div>
+
+          {active.pdfUrl ?
+            <iframe
+              key={active.slug}
+              src={`${active.pdfUrl}#view=FitH`}
+              title={`${active.title} PDF`}
+              className='dt-flat-frame'
+            />
+          : <p className='dt-flat-sub' style={{ padding: 18, margin: 0 }}>
+              PDF not attached for this folder yet.
+            </p>
+          }
         </div>
-      : <p className='dt-glass-sub' style={{ margin: 0 }}>
-          No PDF attached to <strong>{active.title}</strong> yet.
-        </p>
-      }
+      )}
     </section>
   );
 }
